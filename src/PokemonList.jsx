@@ -13,17 +13,18 @@ const POKEMONS_QUERY = gql`
 const PokemonList = () => {
   const [result] = useQuery({ query: POKEMONS_QUERY });
 
-  const { data, fetching, error } = result;
+  const { data, error } = result;
+
+  if (error) {
+    throw error;
+  }
 
   return (
     <div>
-      {fetching && <p>Loading...</p>}
-
-      {error && <p>Oh no... {error.message}</p>}
-
+      <h1>Pokemon List</h1>
       {data && (
         <ul>
-          {data.pokemons.map(pokemon => (
+          {data.pokemons.map((pokemon) => (
             <li key={pokemon.id}>{pokemon.name}</li>
           ))}
         </ul>
